@@ -1,0 +1,1398 @@
+Microsoft Windows [Version 10.0.26100.7623]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ACER>cd C:\xampp\mysql\bin
+
+C:\xampp\mysql\bin>mysql -u root
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 76
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> source C:/xampp/htdocs/ride_hailing_db.sql;
+Query OK, 0 rows affected, 1 warning (0.000 sec)
+
+Database changed
+Query OK, 0 rows affected (0.000 sec)
+
+Query OK, 0 rows affected (0.000 sec)
+
+Query OK, 0 rows affected (0.000 sec)
+
+Query OK, 0 rows affected (0.000 sec)
+
+Query OK, 0 rows affected (0.008 sec)
+
+Query OK, 0 rows affected (0.004 sec)
+
+Query OK, 0 rows affected (0.004 sec)
+
+Query OK, 0 rows affected (0.004 sec)
+
+Query OK, 0 rows affected (0.004 sec)
+
+Query OK, 0 rows affected (0.004 sec)
+
+Query OK, 0 rows affected (0.004 sec)
+
+Query OK, 0 rows affected (0.022 sec)
+
+Query OK, 0 rows affected (0.021 sec)
+
+Query OK, 0 rows affected (0.021 sec)
+
+Query OK, 0 rows affected (0.014 sec)
+
+Query OK, 0 rows affected (0.038 sec)
+
+Query OK, 0 rows affected (0.019 sec)
+
+Query OK, 0 rows affected (0.020 sec)
+
+Query OK, 10 rows affected (0.002 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+Query OK, 6 rows affected (0.002 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+Query OK, 6 rows affected (0.002 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+Query OK, 5 rows affected (0.002 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+Query OK, 10 rows affected (0.003 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+Query OK, 10 rows affected (0.004 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+Query OK, 7 rows affected (0.002 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.001 sec)
+
+Query OK, 0 rows affected (0.000 sec)
+
+MariaDB [db_ride_hailing]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| akademik07070      |
+| akademik07078      |
+| booksphere_app     |
+| boyshabit          |
+| db_ride_hailing    |
+| donasiku           |
+| information_schema |
+| jaeminverse        |
+| mysql              |
+| ngode_app          |
+| performance_schema |
+| phpmyadmin         |
+| retail_modern      |
+| test               |
+| toko_baju          |
+| webdailyjournal    |
++--------------------+
+16 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> use db_ride_hailing;
+Database changed
+MariaDB [db_ride_hailing]> show tables;
++---------------------------+
+| Tables_in_db_ride_hailing |
++---------------------------+
+| driver                    |
+| kendaraan                 |
+| pembayaran                |
+| penumpang                 |
+| perjalanan                |
+| promo                     |
+| ulasan                    |
++---------------------------+
+7 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     p.perjalanan_id,
+    ->     pn.nama AS nama_penumpang,
+    ->     d.nama AS nama_driver,
+    ->     k.tipe AS jenis_kendaraan,
+    ->     k.plat_nomor,
+    ->     pr.kode_promo,
+    ->     pr.diskon,
+    ->     p.lokasi_awal,
+    ->     p.lokasi_tujuan,
+    ->     p.jarak_km,
+    ->     p.tarif,
+    ->     p.status,
+    ->     pb.metode AS metode_bayar,
+    ->     pb.status_bayar
+    -> FROM perjalanan p
+    -> JOIN penumpang pn ON p.penumpang_id = pn.penumpang_id
+    -> JOIN driver d ON p.driver_id = d.driver_id
+    -> LEFT JOIN kendaraan k ON d.driver_id = k.driver_id
+    -> LEFT JOIN promo pr ON p.promo_id = pr.promo_id
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id
+    -> ORDER BY p.perjalanan_id;
++---------------+-----------------+----------------+-----------------+------------+------------+--------+--------------+---------------+----------+----------+---------+--------------+--------------+
+| perjalanan_id | nama_penumpang  | nama_driver    | jenis_kendaraan | plat_nomor | kode_promo | diskon | lokasi_awal  | lokasi_tujuan | jarak_km | tarif    | status  | metode_bayar | status_bayar |
++---------------+-----------------+----------------+-----------------+------------+------------+--------+--------------+---------------+----------+----------+---------+--------------+--------------+
+|          1001 | Andi Pratama    | Rizky Pratama  | Motor           | H1234AA    | HEMAT10    |  10.00 | Simpang Lima | UNDIP         |     8.00 | 35000.00 | selesai | E-Wallet     | lunas        |
+|          1002 | Budi Santoso    | Ahmad Fauzi    | Motor           | H2345BB    | NULL       |   NULL | Tembalang    | Simpang Lima  |     7.00 | 30000.00 | selesai | Cash         | lunas        |
+|          1003 | Citra Lestari   | Rizky Pratama  | Motor           | H1234AA    | MERDEKA15  |  15.00 | UNDIP        | Bandara       |    18.00 | 85000.00 | selesai | QRIS         | lunas        |
+|          1004 | Dewi Anggraini  | Dimas Nugroho  | Mobil           | H4567DD    | NEWUSER20  |  20.00 | Bandara      | Simpang Lima  |    15.00 | 70000.00 | selesai | E-Wallet     | lunas        |
+|          1005 | Eko Saputra     | Bambang Irawan | Motor           | H5678EE    | NULL       |   NULL | Banyumanik   | UNDIP         |     5.00 | 25000.00 | batal   | Cash         | belum_bayar  |
+|          1006 | Farah Putri     | Ahmad Fauzi    | Motor           | H2345BB    | NULL       |   NULL | UNDIP        | Paragon       |    10.00 | 45000.00 | selesai | QRIS         | lunas        |
+|          1007 | Gilang Ramadhan | Bambang Irawan | Motor           | H5678EE    | NULL       |   NULL | Paragon      | Tembalang     |     9.00 | 40000.00 | pending | Cash         | belum_bayar  |
+|          1008 | Hana Wijaya     | Rizky Pratama  | Motor           | H1234AA    | NULL       |   NULL | UNDIP        | Simpang Lima  |     8.00 | 35000.00 | selesai | E-Wallet     | lunas        |
+|          1009 | Indra Kurniawan | Yoga Saputra   | Mobil           | H3456CC    | PAYDAY30   |  30.00 | Simpang Lima | Bandara       |    16.00 | 75000.00 | selesai | Cash         | lunas        |
+|          1010 | Joko Susilo     | Slamet Riyadi  | Mobil           | H6789FF    | NULL       |   NULL | Tembalang    | UNDIP         |     6.00 | 28000.00 | pending | QRIS         | belum_bayar  |
++---------------+-----------------+----------------+-----------------+------------+------------+--------+--------------+---------------+----------+----------+---------+--------------+--------------+
+10 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     COUNT(p.perjalanan_id) AS total_perjalanan,
+    ->     SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) AS perjalanan_selesai,
+    ->     SUM(pb.total_bayar) AS total_pendapatan,
+    ->     ROUND(AVG(pb.total_bayar), 2) AS rata_rata_tarif,
+    ->     ROUND(AVG(d.rating), 1) AS rating_driver
+    -> FROM driver d
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> GROUP BY d.driver_id, d.nama
+    -> ORDER BY total_pendapatan DESC;
++-----------+----------------+------------------+--------------------+------------------+-----------------+---------------+
+| driver_id | nama           | total_perjalanan | perjalanan_selesai | total_pendapatan | rata_rata_tarif | rating_driver |
++-----------+----------------+------------------+--------------------+------------------+-----------------+---------------+
+|         1 | Rizky Pratama  |                3 |                  3 |        155000.00 |        51666.67 |           4.9 |
+|         3 | Yoga Saputra   |                1 |                  1 |         75000.00 |        75000.00 |           4.7 |
+|         2 | Ahmad Fauzi    |                2 |                  2 |         75000.00 |        37500.00 |           4.8 |
+|         4 | Dimas Nugroho  |                1 |                  1 |         70000.00 |        70000.00 |           4.6 |
+|         6 | Slamet Riyadi  |                1 |                  0 |             NULL |            NULL |           4.8 |
+|         5 | Bambang Irawan |                2 |                  0 |             NULL |            NULL |           4.9 |
++-----------+----------------+------------------+--------------------+------------------+-----------------+---------------+
+6 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     pr.kode_promo,
+    ->     pr.deskripsi,
+    ->     pr.diskon,
+    ->     COUNT(p.perjalanan_id) AS jumlah_pemakaian,
+    ->     SUM(p.tarif) AS total_omzet_dari_promo_ini,
+    ->     ROUND(AVG(p.tarif), 2) AS rata_rata_tarif
+    -> FROM promo pr
+    -> LEFT JOIN perjalanan p ON pr.promo_id = p.promo_id AND p.status = 'selesai'
+    -> GROUP BY pr.promo_id, pr.kode_promo, pr.deskripsi, pr.diskon
+    -> ORDER BY jumlah_pemakaian DESC;
++------------+-------------------+--------+------------------+----------------------------+-----------------+
+| kode_promo | deskripsi         | diskon | jumlah_pemakaian | total_omzet_dari_promo_ini | rata_rata_tarif |
++------------+-------------------+--------+------------------+----------------------------+-----------------+
+| HEMAT10    | Diskon 10%        |  10.00 |                1 |                   35000.00 |        35000.00 |
+| NEWUSER20  | Pengguna Baru     |  20.00 |                1 |                   70000.00 |        70000.00 |
+| PAYDAY30   | Promo Payday      |  30.00 |                1 |                   75000.00 |        75000.00 |
+| MERDEKA15  | Promo Kemerdekaan |  15.00 |                1 |                   85000.00 |        85000.00 |
+| WEEKEND25  | Weekend Promo     |  25.00 |                0 |                       NULL | NULL |
++------------+-------------------+--------+------------------+----------------------------+-----------------+
+5 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     COUNT(u.ulasan_id) AS jumlah_ulasan,
+    ->     ROUND(AVG(u.rating), 2) AS rating_rata_rata_ulasan,
+    ->     d.rating AS rating_tersimpan_di_profil
+    -> FROM driver d
+    -> JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> JOIN ulasan u ON p.perjalanan_id = u.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama, d.rating
+    -> HAVING COUNT(u.ulasan_id) > 0
+    -> ORDER BY rating_rata_rata_ulasan DESC;
++-----------+---------------+---------------+-------------------------+----------------------------+
+| driver_id | nama          | jumlah_ulasan | rating_rata_rata_ulasan | rating_tersimpan_di_profil |
++-----------+---------------+---------------+-------------------------+----------------------------+
+|         4 | Dimas Nugroho |             1 |                    5.00 |                        4.6 |
+|         1 | Rizky Pratama |             3 |                    4.67 |                        4.9 |
+|         2 | Ahmad Fauzi   |             2 |                    4.50 |                        4.8 |
+|         3 | Yoga Saputra  |             1 |                    4.00 |                        4.7 |
++-----------+---------------+---------------+-------------------------+----------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     lokasi_awal,
+    ->     lokasi_tujuan,
+    ->     COUNT(*) AS jumlah_perjalanan,
+    ->     ROUND(AVG(jarak_km), 2) AS rata_rata_jarak,
+    ->     ROUND(AVG(tarif), 2) AS rata_rata_tarif,
+    ->     SUM(tarif) AS total_tarif
+    -> FROM perjalanan
+    -> WHERE status = 'selesai'
+    -> GROUP BY lokasi_awal, lokasi_tujuan
+    -> ORDER BY jumlah_perjalanan DESC;
++--------------+---------------+-------------------+-----------------+-----------------+-------------+
+| lokasi_awal  | lokasi_tujuan | jumlah_perjalanan | rata_rata_jarak | rata_rata_tarif | total_tarif |
++--------------+---------------+-------------------+-----------------+-----------------+-------------+
+| Simpang Lima | UNDIP         |                 1 |            8.00 |        35000.00 |    35000.00 |
+| Tembalang    | Simpang Lima  |                 1 |            7.00 |        30000.00 |    30000.00 |
+| UNDIP        | Bandara       |                 1 |           18.00 |        85000.00 |    85000.00 |
+| Bandara      | Simpang Lima  |                 1 |           15.00 |        70000.00 |    70000.00 |
+| UNDIP        | Paragon       |                 1 |           10.00 |        45000.00 |    45000.00 |
+| UNDIP        | Simpang Lima  |                 1 |            8.00 |        35000.00 |    35000.00 |
+| Simpang Lima | Bandara       |                 1 |           16.00 |        75000.00 |    75000.00 |
++--------------+---------------+-------------------+-----------------+-----------------+-------------+
+7 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_harian AS
+    -> SELECT
+    ->     DATE(p.waktu_pesan) AS tanggal,
+    ->     COUNT(*) AS total_pesanan,
+    ->     SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) AS selesai,
+    ->     SUM(CASE WHEN p.status = 'batal' THEN 1 ELSE 0 END) AS batal,
+    ->     SUM(CASE WHEN p.status = 'pending' THEN 1 ELSE 0 END) AS pending,
+    ->     ROUND(
+    ->         SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2
+    ->     ) AS persentase_selesai,
+    ->     SUM(CASE WHEN p.status = 'selesai' THEN p.tarif ELSE 0 END) AS total_omzet
+    -> FROM perjalanan p
+    -> GROUP BY DATE(p.waktu_pesan);
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_status_driver AS
+    -> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     d.status_driver,
+    ->     d.rating,
+    ->     d.saldo,
+    ->     k.tipe AS jenis_kendaraan,
+    ->     k.plat_nomor,
+    ->     COUNT(p.perjalanan_id) AS total_perjalanan_selesai,
+    ->     MAX(p.waktu_selesai) AS perjalanan_terakhir
+    -> FROM driver d
+    -> LEFT JOIN kendaraan k ON d.driver_id = k.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id AND p.status = 'selesai'
+    -> GROUP BY d.driver_id, d.nama, d.status_driver, d.rating, d.saldo, k.tipe, k.plat_nomor;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_perjalanan_perlu_tindakan AS
+    -> SELECT
+    ->     p.perjalanan_id,
+    ->     pn.nama AS penumpang,
+    ->     d.nama AS driver,
+    ->     p.status,
+    ->     pb.status_bayar,
+    ->     p.lokasi_awal,
+    ->     p.lokasi_tujuan,
+    ->     p.tarif,
+    ->     p.waktu_pesan,
+    ->     TIMESTAMPDIFF(MINUTE, p.waktu_pesan, NOW()) AS menit_sejak_dipesan
+    -> FROM perjalanan p
+    -> JOIN penumpang pn ON p.penumpang_id = pn.penumpang_id
+    -> JOIN driver d ON p.driver_id = d.driver_id
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id
+    -> WHERE p.status = 'pending'
+    ->    OR pb.status_bayar = 'belum_bayar';
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_performa_promo AS
+    -> SELECT
+    ->     pr.promo_id,
+    ->     pr.kode_promo,
+    ->     pr.diskon,
+    ->     pr.tanggal_mulai,
+    ->     pr.tanggal_akhir,
+    ->     COUNT(p.perjalanan_id) AS jumlah_pemakaian,
+    ->     COALESCE(SUM(p.tarif), 0) AS total_omzet_terkait
+    -> FROM promo pr
+    -> LEFT JOIN perjalanan p ON pr.promo_id = p.promo_id AND p.status = 'selesai'
+    -> GROUP BY pr.promo_id, pr.kode_promo, pr.diskon, pr.tanggal_mulai, pr.tanggal_akhir;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_kepuasan_pelanggan AS
+    -> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     COUNT(u.ulasan_id) AS jumlah_ulasan,
+    ->     ROUND(AVG(u.rating), 2) AS rata_rata_rating,
+    ->     SUM(CASE WHEN u.rating <= 2 THEN 1 ELSE 0 END) AS ulasan_buruk
+    -> FROM driver d
+    -> JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> JOIN ulasan u ON p.perjalanan_id = u.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama;
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_status ON perjalanan(status);
+Query OK, 0 rows affected (0.014 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_waktu_pesan ON perjalanan(waktu_pesan);
+Query OK, 0 rows affected (0.006 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_waktu_selesai ON perjalanan(waktu_selesai);
+Query OK, 0 rows affected (0.007 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_driver_status ON perjalanan(driver_id, status);
+Query OK, 0 rows affected (0.007 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_pembayaran_status_bayar ON pembayaran(status_bayar);
+Query OK, 0 rows affected (0.005 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_pembayaran_waktu_bayar ON pembayaran(waktu_bayar);
+Query OK, 0 rows affected (0.005 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_driver_status ON driver(status_driver);
+Query OK, 0 rows affected (0.007 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_ulasan_rating ON ulasan(rating);
+Query OK, 0 rows affected (0.007 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_promo_periode ON promo(tanggal_mulai, tanggal_akhir);
+Query OK, 0 rows affected (0.007 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     DATE(waktu_pesan) AS tanggal,
+    ->     COUNT(*) AS jumlah_pesanan,
+    ->     SUM(CASE WHEN status = 'selesai' THEN tarif ELSE 0 END) AS omzet_harian,
+    ->     LAG(SUM(CASE WHEN status = 'selesai' THEN tarif ELSE 0 END))
+    ->         OVER (ORDER BY DATE(waktu_pesan)) AS omzet_hari_sebelumnya,
+    ->     ROUND(
+    ->         (SUM(CASE WHEN status = 'selesai' THEN tarif ELSE 0 END) -
+    ->          LAG(SUM(CASE WHEN status = 'selesai' THEN tarif ELSE 0 END))
+    ->             OVER (ORDER BY DATE(waktu_pesan))
+    ->         ) / NULLIF(LAG(SUM(CASE WHEN status = 'selesai' THEN tarif ELSE 0 END))
+    ->             OVER (ORDER BY DATE(waktu_pesan)), 0) * 100, 2
+    ->     ) AS persentase_pertumbuhan
+    -> FROM perjalanan
+    -> GROUP BY DATE(waktu_pesan)
+    -> ORDER BY tanggal;
++------------+----------------+--------------+-----------------------+------------------------+
+| tanggal    | jumlah_pesanan | omzet_harian | omzet_hari_sebelumnya | persentase_pertumbuhan |
++------------+----------------+--------------+-----------------------+------------------------+
+| 2026-07-10 |             10 |    375000.00 |                  NULL |                   NULL |
++------------+----------------+--------------+-----------------------+------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     COUNT(p.perjalanan_id) AS total_trip_selesai,
+    ->     SUM(pb.total_bayar) AS total_omzet,
+    ->     RANK() OVER (ORDER BY SUM(pb.total_bayar) DESC) AS peringkat_omzet,
+    ->     NTILE(3) OVER (ORDER BY SUM(pb.total_bayar) DESC) AS kelompok_performa
+    -> FROM driver d
+    -> JOIN perjalanan p ON d.driver_id = p.driver_id AND p.status = 'selesai'
+    -> JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> GROUP BY d.driver_id, d.nama
+    -> ORDER BY peringkat_omzet;
++-----------+---------------+--------------------+-------------+-----------------+-------------------+
+| driver_id | nama          | total_trip_selesai | total_omzet | peringkat_omzet | kelompok_performa |
++-----------+---------------+--------------------+-------------+-----------------+-------------------+
+|         1 | Rizky Pratama |                  3 |   155000.00 |               1 |                 1 |
+|         3 | Yoga Saputra  |                  1 |    75000.00 |               2 |                 1 |
+|         2 | Ahmad Fauzi   |                  2 |    75000.00 |               2 |                 2 |
+|         4 | Dimas Nugroho |                  1 |    70000.00 |               4 |                 3 |
++-----------+---------------+--------------------+-------------+-----------------+-------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     DATE_FORMAT(pn.tanggal_daftar, '%Y-%m') AS bulan_daftar,
+    ->     COUNT(DISTINCT pn.penumpang_id) AS total_penumpang_baru,
+    ->     COUNT(DISTINCT CASE WHEN p.status = 'selesai' THEN p.penumpang_id END) AS penumpang_yang_bertransaksi,
+    ->     ROUND(
+    ->         COUNT(DISTINCT CASE WHEN p.status = 'selesai' THEN p.penumpang_id END) * 100.0
+    ->         / COUNT(DISTINCT pn.penumpang_id), 2
+    ->     ) AS persentase_konversi
+    -> FROM penumpang pn
+    -> LEFT JOIN perjalanan p ON pn.penumpang_id = p.penumpang_id
+    -> GROUP BY DATE_FORMAT(pn.tanggal_daftar, '%Y-%m')
+    -> ORDER BY bulan_daftar;
++--------------+----------------------+-----------------------------+---------------------+
+| bulan_daftar | total_penumpang_baru | penumpang_yang_bertransaksi | persentase_konversi |
++--------------+----------------------+-----------------------------+---------------------+
+| 2026-07      |                   10 |                           7 |               70.00 |
++--------------+----------------------+-----------------------------+---------------------+
+1 row in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     HOUR(waktu_pesan) AS jam,
+    ->     COUNT(*) AS jumlah_pesanan,
+    ->     ROUND(AVG(tarif), 2) AS rata_rata_tarif,
+    ->     SUM(CASE WHEN status = 'selesai' THEN 1 ELSE 0 END) AS selesai,
+    ->     SUM(CASE WHEN status = 'batal' THEN 1 ELSE 0 END) AS batal
+    -> FROM perjalanan
+    -> GROUP BY HOUR(waktu_pesan)
+    -> ORDER BY jumlah_pesanan DESC;
++------+----------------+-----------------+---------+-------+
+| jam  | jumlah_pesanan | rata_rata_tarif | selesai | batal |
++------+----------------+-----------------+---------+-------+
+|   20 |             10 |        46800.00 |       7 |     1 |
++------+----------------+-----------------+---------+-------+
+1 row in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     pn.penumpang_id,
+    ->     pn.nama,
+    ->     DATEDIFF(CURDATE(), MAX(p.waktu_selesai)) AS hari_sejak_terakhir_naik,
+    ->     COUNT(p.perjalanan_id) AS frekuensi_perjalanan,
+    ->     SUM(pb.total_bayar) AS total_pengeluaran,
+    ->     CASE
+    ->         WHEN COUNT(p.perjalanan_id) >= 3 AND SUM(pb.total_bayar) > 80000 THEN 'Loyal'
+    ->         WHEN COUNT(p.perjalanan_id) >= 1 THEN 'Reguler'
+    ->         ELSE 'Baru/Tidak Aktif'
+    ->     END AS segmen_pelanggan
+    -> FROM penumpang pn
+    -> LEFT JOIN perjalanan p ON pn.penumpang_id = p.penumpang_id AND p.status = 'selesai'
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> GROUP BY pn.penumpang_id, pn.nama
+    -> ORDER BY total_pengeluaran DESC;
++--------------+-----------------+--------------------------+----------------------+-------------------+------------------+
+| penumpang_id | nama            | hari_sejak_terakhir_naik | frekuensi_perjalanan | total_pengeluaran | segmen_pelanggan |
++--------------+-----------------+--------------------------+----------------------+-------------------+------------------+
+|            3 | Citra Lestari   |                        9 |                    1 |          85000.00 | Reguler          |
+|            9 | Indra Kurniawan |                        9 |                    1 |          75000.00 | Reguler          |
+|            4 | Dewi Anggraini  |                        9 |                    1 |          70000.00 | Reguler          |
+|            6 | Farah Putri     |                        9 |                    1 |          45000.00 | Reguler          |
+|            8 | Hana Wijaya     |                        9 |                    1 |          35000.00 | Reguler          |
+|            1 | Andi Pratama    |                        9 |                    1 |          35000.00 | Reguler          |
+|            2 | Budi Santoso    |                        9 |                    1 |          30000.00 | Reguler          |
+|            5 | Eko Saputra     |                     NULL |                    0 |              NULL | Baru/Tidak Aktif |
+|           10 | Joko Susilo     |                     NULL |                    0 |              NULL | Baru/Tidak Aktif |
+|            7 | Gilang Ramadhan |                     NULL |                    0 |              NULL | Baru/Tidak Aktif |
++--------------+-----------------+--------------------------+----------------------+-------------------+------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     COUNT(p.perjalanan_id) AS total_order_diterima,
+    ->     SUM(CASE WHEN p.status = 'batal' THEN 1 ELSE 0 END) AS jumlah_batal,
+    ->     ROUND(
+    ->         SUM(CASE WHEN p.status = 'batal' THEN 1 ELSE 0 END) * 100.0 / COUNT(p.perjalanan_id), 2
+    ->     ) AS persentase_pembatalan
+    -> FROM driver d
+    -> JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> GROUP BY d.driver_id, d.nama
+    -> HAVING COUNT(p.perjalanan_id) > 0
+    -> ORDER BY persentase_pembatalan DESC;
++-----------+----------------+----------------------+--------------+-----------------------+
+| driver_id | nama           | total_order_diterima | jumlah_batal | persentase_pembatalan |
++-----------+----------------+----------------------+--------------+-----------------------+
+|         5 | Bambang Irawan |                    2 |            1 |                 50.00 |
+|         4 | Dimas Nugroho  |                    1 |            0 |                  0.00 |
+|         3 | Yoga Saputra   |                    1 |            0 |                  0.00 |
+|         2 | Ahmad Fauzi    |                    2 |            0 |                  0.00 |
+|         6 | Slamet Riyadi  |                    1 |            0 |                  0.00 |
+|         1 | Rizky Pratama  |                    3 |            0 |                  0.00 |
++-----------+----------------+----------------------+--------------+-----------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_evaluasi_driver AS
+    -> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     d.status_driver,
+    ->     d.rating AS rating_profil,
+    ->     -- Volume kerja
+    ->     COUNT(p.perjalanan_id) AS total_order_masuk,
+    ->     SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) AS trip_selesai,
+    ->     SUM(CASE WHEN p.status = 'batal' THEN 1 ELSE 0 END) AS trip_batal,
+    ->     -- Rasio penyelesaian
+    ->     ROUND(
+    ->         SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) * 100.0
+    ->         / NULLIF(COUNT(p.perjalanan_id), 0), 2
+    ->     ) AS persentase_penyelesaian,
+    ->     -- Kinerja finansial
+    ->     COALESCE(SUM(CASE WHEN pb.status_bayar = 'lunas' THEN pb.total_bayar ELSE 0 END), 0) AS total_omzet_dihasilkan,
+    ->     ROUND(AVG(CASE WHEN p.status = 'selesai' THEN p.tarif END), 2) AS rata_rata_tarif_per_trip,
+    ->     -- Kepuasan pelanggan
+    ->     ROUND(AVG(u.rating), 2) AS rating_ulasan_rata_rata,
+    ->     COUNT(u.ulasan_id) AS jumlah_ulasan,
+    ->     SUM(CASE WHEN u.rating <= 2 THEN 1 ELSE 0 END) AS jumlah_ulasan_buruk,
+    ->     d.saldo
+    -> FROM driver d
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id
+    -> LEFT JOIN ulasan u ON p.perjalanan_id = u.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama, d.status_driver, d.rating, d.saldo;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_evaluasi_driver_bulanan AS
+    -> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     DATE_FORMAT(p.waktu_pesan, '%Y-%m') AS bulan,
+    ->     COUNT(p.perjalanan_id) AS total_order,
+    ->     SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) AS trip_selesai,
+    ->     SUM(CASE WHEN p.status = 'batal' THEN 1 ELSE 0 END) AS trip_batal,
+    ->     COALESCE(SUM(CASE WHEN pb.status_bayar = 'lunas' THEN pb.total_bayar ELSE 0 END), 0) AS omzet_bulan_ini,
+    ->     ROUND(AVG(u.rating), 2) AS rating_bulan_ini
+    -> FROM driver d
+    -> JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id
+    -> LEFT JOIN ulasan u ON p.perjalanan_id = u.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama, DATE_FORMAT(p.waktu_pesan, '%Y-%m');
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_driver_berisiko AS
+    -> SELECT
+    ->     d.driver_id,
+    ->     d.nama,
+    ->     d.status_driver,
+    ->     COUNT(p.perjalanan_id) AS total_order,
+    ->     ROUND(
+    ->         SUM(CASE WHEN p.status = 'batal' THEN 1 ELSE 0 END) * 100.0
+    ->         / NULLIF(COUNT(p.perjalanan_id), 0), 2
+    ->     ) AS persentase_batal,
+    ->     ROUND(AVG(u.rating), 2) AS rating_rata_rata,
+    ->     SUM(CASE WHEN u.rating <= 2 THEN 1 ELSE 0 END) AS ulasan_buruk
+    -> FROM driver d
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> LEFT JOIN ulasan u ON p.perjalanan_id = u.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama, d.status_driver
+    -> HAVING
+    ->     persentase_batal > 20
+    ->     OR rating_rata_rata < 4.0
+    ->     OR ulasan_buruk >= 2;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_evaluasi_per_jenis_kendaraan AS
+    -> SELECT
+    ->     k.tipe AS jenis_kendaraan,
+    ->     COUNT(DISTINCT d.driver_id) AS jumlah_driver,
+    ->     COUNT(p.perjalanan_id) AS total_trip,
+    ->     ROUND(AVG(p.tarif), 2) AS rata_rata_tarif,
+    ->     ROUND(AVG(u.rating), 2) AS rata_rata_rating
+    -> FROM driver d
+    -> JOIN kendaraan k ON d.driver_id = k.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id AND p.status = 'selesai'
+    -> LEFT JOIN ulasan u ON p.perjalanan_id = u.perjalanan_id
+    -> GROUP BY k.tipe;
+Query OK, 0 rows affected (0.005 sec)
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_waktu_pesan ON perjalanan(waktu_pesan);
+ERROR 1061 (42000): Duplicate key name 'idx_perjalanan_waktu_pesan'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_waktu_selesai ON perjalanan(waktu_selesai);
+ERROR 1061 (42000): Duplicate key name 'idx_perjalanan_waktu_selesai'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_driver_status ON perjalanan(driver_id, status);
+ERROR 1061 (42000): Duplicate key name 'idx_perjalanan_driver_status'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_ulasan_rating ON ulasan(rating);
+ERROR 1061 (42000): Duplicate key name 'idx_ulasan_rating'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_pembayaran_status_lunas ON pembayaran(status_bayar, perjalanan_id);
+Query OK, 0 rows affected (0.012 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_penumpang_tanggal_daftar ON penumpang(tanggal_daftar);
+Query OK, 0 rows affected (0.010 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> EXPLAIN SELECT
+    ->     d.driver_id, COUNT(p.perjalanan_id)
+    -> FROM driver d
+    -> JOIN perjalanan p ON d.driver_id = p.driver_id AND p.status = 'selesai'
+    -> GROUP BY d.driver_id;
++------+-------------+-------+-------+----------------------------------------------------+------------------------------+---------+-----------------------------------+------+--------------------------+
+| id   | select_type | table | type  | possible_keys                                      | key                   | key_len | ref                               | rows | Extra                    |
++------+-------------+-------+-------+----------------------------------------------------+------------------------------+---------+-----------------------------------+------+--------------------------+
+|    1 | SIMPLE      | d     | index | PRIMARY                                            | PRIMARY                   | 4       | NULL                              | 6    | Using index              |
+|    1 | SIMPLE      | p     | ref   | idx_perjalanan_status,idx_perjalanan_driver_status | idx_perjalanan_driver_status | 88      | db_ride_hailing.d.driver_id,const | 1    | Using where; Using index |
++------+-------------+-------+-------+----------------------------------------------------+------------------------------+---------+-----------------------------------+------+--------------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     k.kendaraan_id,
+    ->     k.plat_nomor,
+    ->     k.tipe,
+    ->     k.merk,
+    ->     k.warna,
+    ->     k.tahun_kendaraan,
+    ->     d.nama AS nama_driver,
+    ->     d.status_driver,
+    ->     COUNT(p.perjalanan_id) AS total_perjalanan,
+    ->     SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) AS trip_selesai
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> GROUP BY k.kendaraan_id, k.plat_nomor, k.tipe, k.merk, k.warna,
+    ->          k.tahun_kendaraan, d.nama, d.status_driver
+    -> ORDER BY total_perjalanan DESC;
++--------------+------------+-------+---------------+--------+-----------------+----------------+---------------+------------------+--------------+
+| kendaraan_id | plat_nomor | tipe  | merk          | warna  | tahun_kendaraan | nama_driver    | status_driver | total_perjalanan | trip_selesai |
++--------------+------------+-------+---------------+--------+-----------------+----------------+---------------+------------------+--------------+
+|            1 | H1234AA    | Motor | Honda Beat    | Hitam  |            2021 | Rizky Pratama  | online        |                3 |            3 |
+|            2 | H2345BB    | Motor | Yamaha NMAX   | Putih  |            2022 | Ahmad Fauzi    | online        |                2 |            2 |
+|            5 | H5678EE    | Motor | Honda Vario   | Hitam  |            2021 | Bambang Irawan | online        |                2 |            0 |
+|            4 | H4567DD    | Mobil | Honda Brio    | Merah  |            2023 | Dimas Nugroho  | online        |                1 |            1 |
+|            3 | H3456CC    | Mobil | Toyota Avanza | Silver |            2020 | Yoga Saputra   | offline       |                1 |            1 |
+|            6 | H6789FF    | Mobil | Suzuki Ertiga | Putih  |            2019 | Slamet Riyadi  | offline       |                1 |            0 |
++--------------+------------+-------+---------------+--------+-----------------+----------------+---------------+------------------+--------------+
+6 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     k.kendaraan_id,
+    ->     k.plat_nomor,
+    ->     k.tipe,
+    ->     k.merk,
+    ->     d.nama AS driver,
+    ->     COUNT(p.perjalanan_id) AS jumlah_trip,
+    ->     SUM(p.jarak_km) AS total_jarak_km,
+    ->     ROUND(AVG(p.jarak_km), 2) AS rata_rata_jarak,
+    ->     SUM(pb.total_bayar) AS total_pendapatan,
+    ->     ROUND(SUM(pb.total_bayar) / NULLIF(SUM(p.jarak_km), 0), 2) AS pendapatan_per_km
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id AND p.status = 'selesai'
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> GROUP BY k.kendaraan_id, k.plat_nomor, k.tipe, k.merk, d.nama
+    -> ORDER BY total_pendapatan DESC;
++--------------+------------+-------+---------------+----------------+-------------+----------------+-----------------+------------------+-------------------+
+| kendaraan_id | plat_nomor | tipe  | merk          | driver         | jumlah_trip | total_jarak_km |rata_rata_jarak | total_pendapatan | pendapatan_per_km |
++--------------+------------+-------+---------------+----------------+-------------+----------------+-----------------+------------------+-------------------+
+|            1 | H1234AA    | Motor | Honda Beat    | Rizky Pratama  |           3 |          34.00 |          11.33 |        155000.00 |           4558.82 |
+|            3 | H3456CC    | Mobil | Toyota Avanza | Yoga Saputra   |           1 |          16.00 |          16.00 |         75000.00 |           4687.50 |
+|            2 | H2345BB    | Motor | Yamaha NMAX   | Ahmad Fauzi    |           2 |          17.00 |           8.50 |         75000.00 |           4411.76 |
+|            4 | H4567DD    | Mobil | Honda Brio    | Dimas Nugroho  |           1 |          15.00 |          15.00 |         70000.00 |           4666.67 |
+|            6 | H6789FF    | Mobil | Suzuki Ertiga | Slamet Riyadi  |           0 |           NULL |           NULL |             NULL |              NULL |
+|            5 | H5678EE    | Motor | Honda Vario   | Bambang Irawan |           0 |           NULL |           NULL |             NULL |              NULL |
++--------------+------------+-------+---------------+----------------+-------------+----------------+-----------------+------------------+-------------------+
+6 rows in set (0.002 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     k.tipe AS jenis_kendaraan,
+    ->     COUNT(DISTINCT k.kendaraan_id) AS jumlah_unit,
+    ->     COUNT(p.perjalanan_id) AS total_trip,
+    ->     SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) AS trip_selesai,
+    ->     SUM(CASE WHEN p.status = 'batal' THEN 1 ELSE 0 END) AS trip_batal,
+    ->     ROUND(AVG(p.tarif), 2) AS rata_rata_tarif,
+    ->     ROUND(AVG(p.jarak_km), 2) AS rata_rata_jarak,
+    ->     SUM(pb.total_bayar) AS total_omzet
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> GROUP BY k.tipe
+    -> ORDER BY total_omzet DESC;
++-----------------+-------------+------------+--------------+------------+-----------------+-----------------+-------------+
+| jenis_kendaraan | jumlah_unit | total_trip | trip_selesai | trip_batal | rata_rata_tarif | rata_rata_jarak | total_omzet |
++-----------------+-------------+------------+--------------+------------+-----------------+-----------------+-------------+
+| Motor           |           3 |          7 |            5 |          1 |        42142.86 |  9.29 |   230000.00 |
+| Mobil           |           3 |          3 |            2 |          0 |        57666.67 | 12.33 |   145000.00 |
++-----------------+-------------+------------+--------------+------------+-----------------+-----------------+-------------+
+2 rows in set (0.002 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     k.kendaraan_id,
+    ->     k.plat_nomor,
+    ->     k.tipe,
+    ->     k.merk,
+    ->     k.tahun_kendaraan,
+    ->     (YEAR(CURDATE()) - k.tahun_kendaraan) AS usia_kendaraan_tahun,
+    ->     COUNT(p.perjalanan_id) AS total_trip,
+    ->     CASE
+    ->         WHEN (YEAR(CURDATE()) - k.tahun_kendaraan) >= 5 THEN 'Perlu Peremajaan'
+    ->         WHEN (YEAR(CURDATE()) - k.tahun_kendaraan) >= 3 THEN 'Pantau'
+    ->         ELSE 'Baik'
+    ->     END AS status_kelayakan
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id AND p.status = 'selesai'
+    -> GROUP BY k.kendaraan_id, k.plat_nomor, k.tipe, k.merk, k.tahun_kendaraan
+    -> ORDER BY usia_kendaraan_tahun DESC;
++--------------+------------+-------+---------------+-----------------+----------------------+------------+------------------+
+| kendaraan_id | plat_nomor | tipe  | merk          | tahun_kendaraan | usia_kendaraan_tahun | total_trip | status_kelayakan |
++--------------+------------+-------+---------------+-----------------+----------------------+------------+------------------+
+|            6 | H6789FF    | Mobil | Suzuki Ertiga |            2019 |                    7 |  0 | Perlu Peremajaan |
+|            3 | H3456CC    | Mobil | Toyota Avanza |            2020 |                    6 |  1 | Perlu Peremajaan |
+|            1 | H1234AA    | Motor | Honda Beat    |            2021 |                    5 |  3 | Perlu Peremajaan |
+|            5 | H5678EE    | Motor | Honda Vario   |            2021 |                    5 |  0 | Perlu Peremajaan |
+|            2 | H2345BB    | Motor | Yamaha NMAX   |            2022 |                    4 |  2 | Pantau           |
+|            4 | H4567DD    | Mobil | Honda Brio    |            2023 |                    3 |  1 | Pantau           |
++--------------+------------+-------+---------------+-----------------+----------------------+------------+------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     k.kendaraan_id,
+    ->     k.plat_nomor,
+    ->     k.tipe,
+    ->     k.merk,
+    ->     d.nama AS driver,
+    ->     d.status_driver,
+    ->     MAX(p.waktu_pesan) AS pesanan_terakhir,
+    ->     DATEDIFF(CURDATE(), MAX(p.waktu_pesan)) AS hari_tidak_aktif
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> GROUP BY k.kendaraan_id, k.plat_nomor, k.tipe, k.merk, d.nama, d.status_driver
+    -> HAVING MAX(p.waktu_pesan) IS NULL OR DATEDIFF(CURDATE(), MAX(p.waktu_pesan)) > 7
+    -> ORDER BY hari_tidak_aktif DESC;
+Empty set (0.001 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_laporan_kendaraan AS
+    -> SELECT
+    ->     k.kendaraan_id,
+    ->     k.plat_nomor,
+    ->     k.tipe,
+    ->     k.merk,
+    ->     k.warna,
+    ->     k.tahun_kendaraan,
+    ->     d.driver_id,
+    ->     d.nama AS nama_driver,
+    ->     d.status_driver,
+    ->     d.rating AS rating_driver,
+    ->     COUNT(p.perjalanan_id) AS total_trip,
+    ->     SUM(CASE WHEN p.status = 'selesai' THEN 1 ELSE 0 END) AS trip_selesai,
+    ->     SUM(CASE WHEN p.status = 'batal' THEN 1 ELSE 0 END) AS trip_batal,
+    ->     COALESCE(SUM(CASE WHEN p.status = 'selesai' THEN p.jarak_km END), 0) AS total_jarak_km,
+    ->     COALESCE(SUM(CASE WHEN pb.status_bayar = 'lunas' THEN pb.total_bayar END), 0) AS total_pendapatan,
+    ->     MAX(p.waktu_pesan) AS pesanan_terakhir
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id
+    -> GROUP BY k.kendaraan_id, k.plat_nomor, k.tipe, k.merk, k.warna,
+    ->          k.tahun_kendaraan, d.driver_id, d.nama, d.status_driver, d.rating;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_rekap_armada_per_jenis AS
+    -> SELECT
+    ->     k.tipe AS jenis_kendaraan,
+    ->     COUNT(DISTINCT k.kendaraan_id) AS jumlah_unit,
+    ->     COUNT(DISTINCT CASE WHEN d.status_driver = 'online' THEN k.kendaraan_id END) AS unit_aktif_online,
+    ->     COUNT(p.perjalanan_id) AS total_trip,
+    ->     COALESCE(SUM(CASE WHEN pb.status_bayar = 'lunas' THEN pb.total_bayar END), 0) AS total_omzet,
+    ->     ROUND(AVG(p.jarak_km), 2) AS rata_rata_jarak_per_trip
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id AND p.status = 'selesai'
+    -> LEFT JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id
+    -> GROUP BY k.tipe;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_kendaraan_perlu_peremajaan AS
+    -> SELECT
+    ->     k.kendaraan_id,
+    ->     k.plat_nomor,
+    ->     k.tipe,
+    ->     k.merk,
+    ->     k.tahun_kendaraan,
+    ->     (YEAR(CURDATE()) - k.tahun_kendaraan) AS usia_tahun,
+    ->     d.nama AS driver,
+    ->     d.status_driver,
+    ->     CASE
+    ->         WHEN (YEAR(CURDATE()) - k.tahun_kendaraan) >= 5 THEN 'Perlu Peremajaan'
+    ->         WHEN (YEAR(CURDATE()) - k.tahun_kendaraan) >= 3 THEN 'Pantau'
+    ->         ELSE 'Baik'
+    ->     END AS status_kelayakan
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> WHERE (YEAR(CURDATE()) - k.tahun_kendaraan) >= 3
+    -> ORDER BY usia_tahun DESC;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_kendaraan_idle AS
+    -> SELECT
+    ->     k.kendaraan_id,
+    ->     k.plat_nomor,
+    ->     k.tipe,
+    ->     d.nama AS driver,
+    ->     d.status_driver,
+    ->     MAX(p.waktu_pesan) AS pesanan_terakhir,
+    ->     DATEDIFF(CURDATE(), MAX(p.waktu_pesan)) AS hari_tidak_aktif
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan p ON d.driver_id = p.driver_id
+    -> GROUP BY k.kendaraan_id, k.plat_nomor, k.tipe, d.nama, d.status_driver
+    -> HAVING MAX(p.waktu_pesan) IS NULL OR DATEDIFF(CURDATE(), MAX(p.waktu_pesan)) > 7;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_efisiensi_kendaraan AS
+    -> SELECT
+    ->     k.kendaraan_id,
+    ->     k.plat_nomor,
+    ->     k.tipe,
+    ->     k.merk,
+    ->     SUM(p.jarak_km) AS total_jarak_km,
+    ->     SUM(pb.total_bayar) AS total_pendapatan,
+    ->     ROUND(SUM(pb.total_bayar) / NULLIF(SUM(p.jarak_km), 0), 2) AS pendapatan_per_km
+    -> FROM kendaraan k
+    -> JOIN driver d ON k.driver_id = d.driver_id
+    -> JOIN perjalanan p ON d.driver_id = p.driver_id AND p.status = 'selesai'
+    -> JOIN pembayaran pb ON p.perjalanan_id = pb.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> GROUP BY k.kendaraan_id, k.plat_nomor, k.tipe, k.merk
+    -> ORDER BY pendapatan_per_km DESC;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     DATE_FORMAT(p.waktu_bayar, '%Y-%m') AS bulan,
+    ->     COUNT(*) AS jumlah_transaksi,
+    ->     SUM(p.total_bayar) AS total_pendapatan
+    -> FROM pembayaran p
+    -> WHERE p.status_bayar = 'lunas'
+    -> GROUP BY DATE_FORMAT(p.waktu_bayar, '%Y-%m')
+    -> ORDER BY bulan;
++---------+------------------+------------------+
+| bulan   | jumlah_transaksi | total_pendapatan |
++---------+------------------+------------------+
+| 2026-07 |                7 |        375000.00 |
++---------+------------------+------------------+
+1 row in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     d.driver_id, d.nama,
+    ->     COUNT(pj.perjalanan_id) AS total_trip_selesai,
+    ->     SUM(pb.total_bayar) AS total_pendapatan,
+    ->     ROUND(AVG(u.rating), 2) AS rata_rating
+    -> FROM driver d
+    -> JOIN perjalanan pj ON pj.driver_id = d.driver_id AND pj.status = 'selesai'
+    -> JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> LEFT JOIN ulasan u ON u.perjalanan_id = pj.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama
+    -> ORDER BY total_pendapatan DESC;
++-----------+---------------+--------------------+------------------+-------------+
+| driver_id | nama          | total_trip_selesai | total_pendapatan | rata_rating |
++-----------+---------------+--------------------+------------------+-------------+
+|         1 | Rizky Pratama |                  3 |        155000.00 |        4.67 |
+|         3 | Yoga Saputra  |                  1 |         75000.00 |        4.00 |
+|         2 | Ahmad Fauzi   |                  2 |         75000.00 |        4.50 |
+|         4 | Dimas Nugroho |                  1 |         70000.00 |        5.00 |
++-----------+---------------+--------------------+------------------+-------------+
+4 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     pr.kode_promo, pr.deskripsi, pr.diskon,
+    ->     COUNT(pj.perjalanan_id) AS jumlah_pemakaian,
+    ->     SUM(pj.tarif) AS total_tarif_kotor,
+    ->     ROUND(SUM(pj.tarif * pr.diskon / 100), 2) AS estimasi_total_diskon
+    -> FROM promo pr
+    -> LEFT JOIN perjalanan pj ON pj.promo_id = pr.promo_id
+    -> GROUP BY pr.promo_id, pr.kode_promo, pr.deskripsi, pr.diskon
+    -> ORDER BY jumlah_pemakaian DESC;
++------------+-------------------+--------+------------------+-------------------+-----------------------+
+| kode_promo | deskripsi         | diskon | jumlah_pemakaian | total_tarif_kotor | estimasi_total_diskon |
++------------+-------------------+--------+------------------+-------------------+-----------------------+
+| HEMAT10    | Diskon 10%        |  10.00 |                1 |          35000.00 |               3500.00 |
+| NEWUSER20  | Pengguna Baru     |  20.00 |                1 |          70000.00 |              14000.00 |
+| PAYDAY30   | Promo Payday      |  30.00 |                1 |          75000.00 |              22500.00 |
+| MERDEKA15  | Promo Kemerdekaan |  15.00 |                1 |          85000.00 |              12750.00 |
+| WEEKEND25  | Weekend Promo     |  25.00 |                0 |              NULL |                  NULL |
++------------+-------------------+--------+------------------+-------------------+-----------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     status,
+    ->     COUNT(*) AS jumlah,
+    ->     ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM perjalanan), 2) AS persentase
+    -> FROM perjalanan
+    -> GROUP BY status;
++---------+--------+------------+
+| status  | jumlah | persentase |
++---------+--------+------------+
+| batal   |      1 |      10.00 |
+| pending |      2 |      20.00 |
+| selesai |      7 |      70.00 |
++---------+--------+------------+
+3 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     lokasi_awal, lokasi_tujuan,
+    ->     COUNT(*) AS jumlah_trip,
+    ->     ROUND(AVG(jarak_km), 2) AS rata_jarak_km,
+    ->     ROUND(AVG(tarif), 2) AS rata_tarif
+    -> FROM perjalanan
+    -> WHERE status = 'selesai'
+    -> GROUP BY lokasi_awal, lokasi_tujuan
+    -> ORDER BY jumlah_trip DESC
+    -> LIMIT 10;
++--------------+---------------+-------------+---------------+------------+
+| lokasi_awal  | lokasi_tujuan | jumlah_trip | rata_jarak_km | rata_tarif |
++--------------+---------------+-------------+---------------+------------+
+| Simpang Lima | UNDIP         |           1 |          8.00 |   35000.00 |
+| Simpang Lima | Bandara       |           1 |         16.00 |   75000.00 |
+| UNDIP        | Simpang Lima  |           1 |          8.00 |   35000.00 |
+| UNDIP        | Paragon       |           1 |         10.00 |   45000.00 |
+| Bandara      | Simpang Lima  |           1 |         15.00 |   70000.00 |
+| UNDIP        | Bandara       |           1 |         18.00 |   85000.00 |
+| Tembalang    | Simpang Lima  |           1 |          7.00 |   30000.00 |
++--------------+---------------+-------------+---------------+------------+
+7 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     metode,
+    ->     COUNT(*) AS jumlah_transaksi,
+    ->     SUM(total_bayar) AS total_nominal,
+    ->     ROUND(AVG(total_bayar), 2) AS rata_nominal
+    -> FROM pembayaran
+    -> WHERE status_bayar = 'lunas'
+    -> GROUP BY metode
+    -> ORDER BY total_nominal DESC;
++----------+------------------+---------------+--------------+
+| metode   | jumlah_transaksi | total_nominal | rata_nominal |
++----------+------------------+---------------+--------------+
+| E-Wallet |                3 |     140000.00 |     46666.67 |
+| QRIS     |                2 |     130000.00 |     65000.00 |
+| Cash     |                2 |     105000.00 |     52500.00 |
++----------+------------------+---------------+--------------+
+3 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     pn.penumpang_id, pn.nama,
+    ->     COUNT(pj.perjalanan_id) AS jumlah_perjalanan,
+    ->     SUM(pb.total_bayar) AS total_pengeluaran
+    -> FROM penumpang pn
+    -> JOIN perjalanan pj ON pj.penumpang_id = pn.penumpang_id
+    -> JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> GROUP BY pn.penumpang_id, pn.nama
+    -> ORDER BY jumlah_perjalanan DESC;
++--------------+-----------------+-------------------+-------------------+
+| penumpang_id | nama            | jumlah_perjalanan | total_pengeluaran |
++--------------+-----------------+-------------------+-------------------+
+|            1 | Andi Pratama    |                 1 |          35000.00 |
+|            4 | Dewi Anggraini  |                 1 |          70000.00 |
+|            9 | Indra Kurniawan |                 1 |          75000.00 |
+|            3 | Citra Lestari   |                 1 |          85000.00 |
+|            8 | Hana Wijaya     |                 1 |          35000.00 |
+|            2 | Budi Santoso    |                 1 |          30000.00 |
+|            6 | Farah Putri     |                 1 |          45000.00 |
++--------------+-----------------+-------------------+-------------------+
+7 rows in set (0.004 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     k.tipe,
+    ->     COUNT(pj.perjalanan_id) AS jumlah_trip,
+    ->     ROUND(AVG(TIMESTAMPDIFF(MINUTE, pj.waktu_pesan, pj.waktu_selesai)), 1) AS rata_durasi_menit
+    -> FROM perjalanan pj
+    -> JOIN kendaraan k ON k.driver_id = pj.driver_id
+    -> WHERE pj.status = 'selesai'
+    -> GROUP BY k.tipe;
++-------+-------------+-------------------+
+| tipe  | jumlah_trip | rata_durasi_menit |
++-------+-------------+-------------------+
+| Mobil |           2 |          -13319.0 |
+| Motor |           5 |          -13494.0 |
++-------+-------------+-------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT d.driver_id, d.nama, d.rating, COUNT(u.ulasan_id) AS jumlah_ulasan
+    -> FROM driver d
+    -> JOIN perjalanan pj ON pj.driver_id = d.driver_id
+    -> JOIN ulasan u ON u.perjalanan_id = pj.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama, d.rating
+    -> HAVING AVG(u.rating) < 4.0
+    -> ORDER BY AVG(u.rating) ASC;
+Empty set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     DATE_FORMAT(pn.tanggal_daftar, '%Y-%m') AS kohor_bulan,
+    ->     COUNT(DISTINCT pn.penumpang_id) AS jumlah_penumpang_daftar,
+    ->     COUNT(DISTINCT pj.penumpang_id) AS jumlah_penumpang_aktif
+    -> FROM penumpang pn
+    -> LEFT JOIN perjalanan pj ON pj.penumpang_id = pn.penumpang_id
+    -> GROUP BY DATE_FORMAT(pn.tanggal_daftar, '%Y-%m');
++-------------+-------------------------+------------------------+
+| kohor_bulan | jumlah_penumpang_daftar | jumlah_penumpang_aktif |
++-------------+-------------------------+------------------------+
+| 2026-07     |                      10 |                     10 |
++-------------+-------------------------+------------------------+
+1 row in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_ringkasan_perjalanan AS
+    -> SELECT
+    ->     pj.perjalanan_id,
+    ->     pn.penumpang_id, pn.nama AS nama_penumpang,
+    ->     d.driver_id, d.nama AS nama_driver,
+    ->     pr.kode_promo,
+    ->     pj.lokasi_awal, pj.lokasi_tujuan, pj.jarak_km, pj.tarif,
+    ->     pj.status, pj.waktu_pesan, pj.waktu_selesai,
+    ->     pb.metode AS metode_bayar, pb.total_bayar, pb.status_bayar,
+    ->     u.rating AS rating_ulasan
+    -> FROM perjalanan pj
+    -> LEFT JOIN penumpang pn ON pn.penumpang_id = pj.penumpang_id
+    -> LEFT JOIN driver d ON d.driver_id = pj.driver_id
+    -> LEFT JOIN promo pr ON pr.promo_id = pj.promo_id
+    -> LEFT JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id
+    -> LEFT JOIN ulasan u ON u.perjalanan_id = pj.perjalanan_id;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_pendapatan_driver AS
+    -> SELECT
+    ->     d.driver_id, d.nama, d.status_driver, d.rating AS rating_profil,
+    ->     COUNT(pj.perjalanan_id) AS total_trip_selesai,
+    ->     COALESCE(SUM(pb.total_bayar), 0) AS total_pendapatan,
+    ->     ROUND(AVG(u.rating), 2) AS rata_rating_ulasan
+    -> FROM driver d
+    -> LEFT JOIN perjalanan pj ON pj.driver_id = d.driver_id AND pj.status = 'selesai'
+    -> LEFT JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id AND pb.status_bayar = 'lunas'
+    -> LEFT JOIN ulasan u ON u.perjalanan_id = pj.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama, d.status_driver, d.rating;
+Query OK, 0 rows affected (0.009 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_performa_promo AS
+    -> SELECT
+    ->     pr.promo_id, pr.kode_promo, pr.deskripsi, pr.diskon,
+    ->     pr.tanggal_mulai, pr.tanggal_akhir,
+    ->     COUNT(pj.perjalanan_id) AS jumlah_pemakaian,
+    ->     COALESCE(SUM(pj.tarif), 0) AS total_tarif_terpengaruh,
+    ->     ROUND(COALESCE(SUM(pj.tarif * pr.diskon / 100), 0), 2) AS estimasi_total_diskon
+    -> FROM promo pr
+    -> LEFT JOIN perjalanan pj ON pj.promo_id = pr.promo_id
+    -> GROUP BY pr.promo_id, pr.kode_promo, pr.deskripsi, pr.diskon, pr.tanggal_mulai, pr.tanggal_akhir;
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_pendapatan_harian AS
+    -> SELECT
+    ->     DATE(pb.waktu_bayar) AS tanggal,
+    ->     COUNT(*) AS jumlah_transaksi,
+    ->     SUM(pb.total_bayar) AS total_pendapatan
+    -> FROM pembayaran pb
+    -> WHERE pb.status_bayar = 'lunas'
+    -> GROUP BY DATE(pb.waktu_bayar);
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_kepuasan_pelanggan AS
+    -> SELECT
+    ->     d.driver_id, d.nama AS nama_driver,
+    ->     pj.lokasi_awal, pj.lokasi_tujuan,
+    ->     COUNT(u.ulasan_id) AS jumlah_ulasan,
+    ->     ROUND(AVG(u.rating), 2) AS rata_rating
+    -> FROM ulasan u
+    -> JOIN perjalanan pj ON pj.perjalanan_id = u.perjalanan_id
+    -> JOIN driver d ON d.driver_id = pj.driver_id
+    -> GROUP BY d.driver_id, d.nama, pj.lokasi_awal, pj.lokasi_tujuan;
+Query OK, 0 rows affected (0.005 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_status_akun_pengguna AS
+    -> SELECT 'penumpang' AS jenis_akun, penumpang_id AS id_akun, nama, status_akun AS status
+    -> FROM penumpang
+    -> UNION ALL
+    -> SELECT 'driver' AS jenis_akun, driver_id AS id_akun, nama, status_driver AS status
+    -> FROM driver;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_monitor_driver_realtime AS
+    -> SELECT
+    ->     d.driver_id, d.nama, d.status_driver, d.rating, d.saldo,
+    ->     k.tipe AS jenis_kendaraan, k.merk, k.plat_nomor,
+    ->     pj.perjalanan_id AS trip_berjalan,
+    ->     pj.lokasi_awal, pj.lokasi_tujuan, pj.status AS status_trip
+    -> FROM driver d
+    -> LEFT JOIN kendaraan k ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan pj ON pj.driver_id = d.driver_id
+    ->     AND pj.status IN ('pending', 'berjalan')
+    -> ORDER BY d.status_driver DESC;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_monitor_perjalanan_aktif AS
+    -> SELECT
+    ->     pj.perjalanan_id,
+    ->     pn.nama AS nama_penumpang, pn.no_hp AS hp_penumpang,
+    ->     d.nama AS nama_driver, d.no_hp AS hp_driver,
+    ->     pj.lokasi_awal, pj.lokasi_tujuan, pj.tarif, pj.status,
+    ->     pj.waktu_pesan,
+    ->     TIMESTAMPDIFF(MINUTE, pj.waktu_pesan, NOW()) AS durasi_menunggu_menit
+    -> FROM perjalanan pj
+    -> JOIN penumpang pn ON pn.penumpang_id = pj.penumpang_id
+    -> JOIN driver d ON d.driver_id = pj.driver_id
+    -> WHERE pj.status IN ('pending', 'berjalan')
+    -> ORDER BY pj.waktu_pesan ASC;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_monitor_pembayaran_tertunda AS
+    -> SELECT
+    ->     pb.pembayaran_id, pb.perjalanan_id,
+    ->     pn.nama AS nama_penumpang,
+    ->     pj.status AS status_perjalanan,
+    ->     pb.metode, pb.total_bayar, pb.status_bayar,
+    ->     pj.waktu_pesan
+    -> FROM pembayaran pb
+    -> JOIN perjalanan pj ON pj.perjalanan_id = pb.perjalanan_id
+    -> JOIN penumpang pn ON pn.penumpang_id = pj.penumpang_id
+    -> WHERE pb.status_bayar = 'belum_bayar'
+    -> ORDER BY pj.waktu_pesan ASC;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_monitor_kpi_harian AS
+    -> SELECT
+    ->     COUNT(*) AS total_order_hari_ini,
+    ->     SUM(CASE WHEN status = 'selesai' THEN 1 ELSE 0 END) AS selesai,
+    ->     SUM(CASE WHEN status = 'batal' THEN 1 ELSE 0 END) AS batal,
+    ->     SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending,
+    ->     ROUND(SUM(CASE WHEN status = 'batal' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS persentase_batal
+    -> FROM perjalanan
+    -> WHERE DATE(waktu_pesan) = CURDATE();
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_monitor_driver_offline_lama AS
+    -> SELECT
+    ->     d.driver_id, d.nama, d.status_driver,
+    ->     MAX(pj.waktu_pesan) AS trip_terakhir,
+    ->     TIMESTAMPDIFF(HOUR, MAX(pj.waktu_pesan), NOW()) AS jam_sejak_trip_terakhir
+    -> FROM driver d
+    -> LEFT JOIN perjalanan pj ON pj.driver_id = d.driver_id
+    -> GROUP BY d.driver_id, d.nama, d.status_driver
+    -> HAVING jam_sejak_trip_terakhir > 24 OR trip_terakhir IS NULL;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_monitor_saldo_driver_rendah AS
+    -> SELECT driver_id, nama, saldo, status_driver
+    -> FROM driver
+    -> WHERE saldo < 50000.00
+    -> ORDER BY saldo ASC;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_penumpang_status ON penumpang(status_akun);
+Query OK, 0 rows affected (0.010 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_penumpang_tanggal_daftar ON penumpang(tanggal_daftar);
+ERROR 1061 (42000): Duplicate key name 'idx_penumpang_tanggal_daftar'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_driver_status ON driver(status_driver);
+ERROR 1061 (42000): Duplicate key name 'idx_driver_status'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_driver_rating ON driver(rating);
+Query OK, 0 rows affected (0.008 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_driver_saldo ON driver(saldo);
+Query OK, 0 rows affected (0.008 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_promo_periode ON promo(tanggal_mulai, tanggal_akhir);
+ERROR 1061 (42000): Duplicate key name 'idx_promo_periode'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_status ON perjalanan(status);
+ERROR 1061 (42000): Duplicate key name 'idx_perjalanan_status'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_waktu_pesan ON perjalanan(waktu_pesan);
+ERROR 1061 (42000): Duplicate key name 'idx_perjalanan_waktu_pesan'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_waktu_selesai ON perjalanan(waktu_selesai);
+ERROR 1061 (42000): Duplicate key name 'idx_perjalanan_waktu_selesai'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_driver_status ON perjalanan(driver_id, status);
+ERROR 1061 (42000): Duplicate key name 'idx_perjalanan_driver_status'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_perjalanan_rute ON perjalanan(lokasi_awal, lokasi_tujuan);
+Query OK, 0 rows affected (0.008 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE UNIQUE INDEX idx_pembayaran_perjalanan_unik ON pembayaran(perjalanan_id);
+Query OK, 0 rows affected (0.007 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_pembayaran_status ON pembayaran(status_bayar);
+Query OK, 0 rows affected, 1 warning (0.005 sec)
+Records: 0  Duplicates: 0  Warnings: 1
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_pembayaran_waktu_bayar ON pembayaran(waktu_bayar);
+ERROR 1061 (42000): Duplicate key name 'idx_pembayaran_waktu_bayar'
+MariaDB [db_ride_hailing]> CREATE INDEX idx_pembayaran_metode ON pembayaran(metode);
+Query OK, 0 rows affected (0.007 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [db_ride_hailing]> CREATE INDEX idx_ulasan_rating ON ulasan(rating);
+ERROR 1061 (42000): Duplicate key name 'idx_ulasan_rating'
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_operasional_kpi AS
+    -> SELECT
+    ->     COUNT(*) AS total_order_hari_ini,
+    ->     SUM(CASE WHEN status = 'selesai' THEN 1 ELSE 0 END) AS selesai,
+    ->     SUM(CASE WHEN status = 'batal' THEN 1 ELSE 0 END) AS batal,
+    ->     SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending,
+    ->     ROUND(SUM(CASE WHEN status = 'batal' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS persentase_batal
+    -> FROM perjalanan
+    -> WHERE DATE(waktu_pesan) = CURDATE();
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [db_ride_hailing]> -- 1b. Perjalanan aktif (butuh perhatian real-time)
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_operasional_aktif AS
+    -> SELECT
+    ->     pj.perjalanan_id, pn.nama AS nama_penumpang, pn.no_hp AS hp_penumpang,
+    ->     d.nama AS nama_driver, d.no_hp AS hp_driver,
+    ->     pj.lokasi_awal, pj.lokasi_tujuan, pj.tarif, pj.status, pj.waktu_pesan
+    -> FROM perjalanan pj
+    -> JOIN penumpang pn ON pn.penumpang_id = pj.penumpang_id
+    -> JOIN driver d ON d.driver_id = pj.driver_id
+    -> WHERE pj.status IN ('pending', 'berjalan')
+    -> ORDER BY pj.waktu_pesan ASC;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_operasional_pembayaran_tertunda AS
+    -> SELECT pb.pembayaran_id, pb.perjalanan_id, pn.nama AS nama_penumpang,
+    ->        pj.status AS status_perjalanan, pb.metode, pb.total_bayar, pb.status_bayar
+    -> FROM pembayaran pb
+    -> JOIN perjalanan pj ON pj.perjalanan_id = pb.perjalanan_id
+    -> JOIN penumpang pn ON pn.penumpang_id = pj.penumpang_id
+    -> WHERE pb.status_bayar = 'belum_bayar'
+    -> ORDER BY pj.waktu_pesan ASC;
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_driver AS
+    -> SELECT
+    ->     d.driver_id, d.nama, d.status_driver, d.rating AS rating_profil, d.saldo,
+    ->     k.tipe AS jenis_kendaraan, k.merk, k.plat_nomor,
+    ->     COUNT(DISTINCT CASE WHEN pj.status = 'selesai' THEN pj.perjalanan_id END) AS total_trip_selesai,
+    ->     COALESCE(SUM(CASE WHEN pj.status = 'selesai' AND pb.status_bayar = 'lunas' THEN pb.total_bayar END), 0) AS total_pendapatan,
+    ->     ROUND(AVG(u.rating), 2) AS rata_rating_ulasan
+    -> FROM driver d
+    -> LEFT JOIN kendaraan k ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan pj ON pj.driver_id = d.driver_id
+    -> LEFT JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id
+    -> LEFT JOIN ulasan u ON u.perjalanan_id = pj.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama, d.status_driver, d.rating, d.saldo, k.tipe, k.merk, k.plat_nomor;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_kendaraan AS
+    -> SELECT
+    ->     k.kendaraan_id, k.plat_nomor, k.tipe, k.merk, k.warna, k.tahun_kendaraan,
+    ->     d.nama AS nama_driver, d.status_driver,
+    ->     COUNT(CASE WHEN pj.status = 'selesai' THEN 1 END) AS total_trip_selesai,
+    ->     ROUND(COALESCE(SUM(CASE WHEN pj.status = 'selesai' THEN pj.jarak_km END), 0), 2) AS total_jarak_tempuh_km
+    -> FROM kendaraan k
+    -> JOIN driver d ON d.driver_id = k.driver_id
+    -> LEFT JOIN perjalanan pj ON pj.driver_id = d.driver_id
+    -> GROUP BY k.kendaraan_id, k.plat_nomor, k.tipe, k.merk, k.warna, k.tahun_kendaraan, d.nama, d.status_driver;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_penumpang AS
+    -> SELECT
+    ->     pn.penumpang_id, pn.nama, pn.status_akun,
+    ->     COUNT(pj.perjalanan_id) AS total_perjalanan,
+    ->     SUM(CASE WHEN pj.status = 'selesai' THEN 1 ELSE 0 END) AS total_selesai,
+    ->     SUM(CASE WHEN pj.status = 'batal' THEN 1 ELSE 0 END) AS total_batal,
+    ->     COALESCE(SUM(CASE WHEN pb.status_bayar = 'lunas' THEN pb.total_bayar END), 0) AS total_pengeluaran,
+    ->     ROUND(AVG(u.rating), 2) AS rata_rating_diberikan
+    -> FROM penumpang pn
+    -> LEFT JOIN perjalanan pj ON pj.penumpang_id = pn.penumpang_id
+    -> LEFT JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id
+    -> LEFT JOIN ulasan u ON u.perjalanan_id = pj.perjalanan_id
+    -> GROUP BY pn.penumpang_id, pn.nama, pn.status_akun;
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     pj.perjalanan_id AS nomor_perjalanan,
+    ->     pn.nama AS nama_penumpang,
+    ->     d.nama AS nama_driver,
+    ->     CONCAT(k.merk, ' (', k.plat_nomor, ')') AS kendaraan,
+    ->     pj.status AS status_perjalanan,
+    ->     pb.metode AS metode_pembayaran
+    -> FROM perjalanan pj
+    -> JOIN penumpang pn ON pn.penumpang_id = pj.penumpang_id
+    -> JOIN driver d ON d.driver_id = pj.driver_id
+    -> JOIN kendaraan k ON k.driver_id = d.driver_id
+    -> LEFT JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id
+    -> ORDER BY pj.perjalanan_id;
++------------------+-----------------+----------------+-------------------------+-------------------+-------------------+
+| nomor_perjalanan | nama_penumpang  | nama_driver    | kendaraan               | status_perjalanan |metode_pembayaran |
++------------------+-----------------+----------------+-------------------------+-------------------+-------------------+
+|             1001 | Andi Pratama    | Rizky Pratama  | Honda Beat (H1234AA)    | selesai           |E-Wallet          |
+|             1002 | Budi Santoso    | Ahmad Fauzi    | Yamaha NMAX (H2345BB)   | selesai           |Cash              |
+|             1003 | Citra Lestari   | Rizky Pratama  | Honda Beat (H1234AA)    | selesai           |QRIS              |
+|             1004 | Dewi Anggraini  | Dimas Nugroho  | Honda Brio (H4567DD)    | selesai           |E-Wallet          |
+|             1005 | Eko Saputra     | Bambang Irawan | Honda Vario (H5678EE)   | batal             |Cash              |
+|             1006 | Farah Putri     | Ahmad Fauzi    | Yamaha NMAX (H2345BB)   | selesai           |QRIS              |
+|             1007 | Gilang Ramadhan | Bambang Irawan | Honda Vario (H5678EE)   | pending           |Cash              |
+|             1008 | Hana Wijaya     | Rizky Pratama  | Honda Beat (H1234AA)    | selesai           |E-Wallet          |
+|             1009 | Indra Kurniawan | Yoga Saputra   | Toyota Avanza (H3456CC) | selesai           |Cash              |
+|             1010 | Joko Susilo     | Slamet Riyadi  | Suzuki Ertiga (H6789FF) | pending           |QRIS              |
++------------------+-----------------+----------------+-------------------------+-------------------+-------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     d.nama AS nama_driver,
+    ->     CONCAT(k.merk, ' (', k.plat_nomor, ')') AS kendaraan,
+    ->     COUNT(DISTINCT CASE WHEN pj.status = 'selesai' THEN pj.perjalanan_id END) AS total_perjalanan,
+    ->     COALESCE(SUM(CASE WHEN pj.status = 'selesai' AND pb.status_bayar = 'lunas' THEN pb.total_bayar END), 0) AS total_pendapatan,
+    ->     ROUND(AVG(u.rating), 2) AS rata_rata_rating
+    -> FROM driver d
+    -> JOIN kendaraan k ON k.driver_id = d.driver_id
+    -> LEFT JOIN perjalanan pj ON pj.driver_id = d.driver_id
+    -> LEFT JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id
+    -> LEFT JOIN ulasan u ON u.perjalanan_id = pj.perjalanan_id
+    -> GROUP BY d.driver_id, d.nama, k.merk, k.plat_nomor
+    -> ORDER BY total_pendapatan DESC;
++----------------+-------------------------+------------------+------------------+------------------+
+| nama_driver    | kendaraan               | total_perjalanan | total_pendapatan | rata_rata_rating |
++----------------+-------------------------+------------------+------------------+------------------+
+| Rizky Pratama  | Honda Beat (H1234AA)    |                3 |        155000.00 |             4.67 |
+| Yoga Saputra   | Toyota Avanza (H3456CC) |                1 |         75000.00 |             4.00 |
+| Ahmad Fauzi    | Yamaha NMAX (H2345BB)   |                2 |         75000.00 |             4.50 |
+| Dimas Nugroho  | Honda Brio (H4567DD)    |                1 |         70000.00 |             5.00 |
+| Slamet Riyadi  | Suzuki Ertiga (H6789FF) |                0 |             0.00 |             NULL |
+| Bambang Irawan | Honda Vario (H5678EE)   |                0 |             0.00 |             NULL |
++----------------+-------------------------+------------------+------------------+------------------+
+6 rows in set (0.002 sec)
+
+MariaDB [db_ride_hailing]> SELECT
+    ->     pn.nama AS nama_penumpang,
+    ->     pj.perjalanan_id AS nomor_perjalanan,
+    ->     pj.tarif,
+    ->     pb.metode AS metode_pembayaran,
+    ->     u.rating,
+    ->     u.komentar AS komentar_ulasan
+    -> FROM penumpang pn
+    -> JOIN perjalanan pj ON pj.penumpang_id = pn.penumpang_id
+    -> LEFT JOIN pembayaran pb ON pb.perjalanan_id = pj.perjalanan_id
+    -> LEFT JOIN ulasan u ON u.perjalanan_id = pj.perjalanan_id
+    -> ORDER BY pj.perjalanan_id;
++-----------------+------------------+----------+-------------------+--------+---------------------+
+| nama_penumpang  | nomor_perjalanan | tarif    | metode_pembayaran | rating | komentar_ulasan     |
++-----------------+------------------+----------+-------------------+--------+---------------------+
+| Andi Pratama    |             1001 | 35000.00 | E-Wallet          |      5 | Driver sangat ramah |
+| Budi Santoso    |             1002 | 30000.00 | Cash              |      5 | Perjalanan nyaman   |
+| Citra Lestari   |             1003 | 85000.00 | QRIS              |      4 | Sedikit macet       |
+| Dewi Anggraini  |             1004 | 70000.00 | E-Wallet          |      5 | Mobil bersih        |
+| Eko Saputra     |             1005 | 25000.00 | Cash              |   NULL | NULL                |
+| Farah Putri     |             1006 | 45000.00 | QRIS              |      4 | Driver sopan        |
+| Gilang Ramadhan |             1007 | 40000.00 | Cash              |   NULL | NULL                |
+| Hana Wijaya     |             1008 | 35000.00 | E-Wallet          |      5 | Sangat memuaskan    |
+| Indra Kurniawan |             1009 | 75000.00 | Cash              |      4 | Pelayanan baik      |
+| Joko Susilo     |             1010 | 28000.00 | QRIS              |   NULL | NULL                |
++-----------------+------------------+----------+-------------------+--------+---------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [db_ride_hailing]> -- 1a. KPI ringkas hari berjalan (Diperbaiki pembagian nol)
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_operasional_kpi AS
+    -> SELECT
+    ->     COUNT(*) AS total_order_hari_ini,
+    ->     SUM(CASE WHEN status = 'selesai' THEN 1 ELSE 0 END) AS selesai,
+    ->     SUM(CASE WHEN status = 'batal' THEN 1 ELSE 0 END) AS batal,
+    ->     SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) AS pending,
+    ->     ROUND(SUM(CASE WHEN status = 'batal' THEN 1 ELSE 0 END) * 100.0 / NULLIF(COUNT(*), 0), 2) AS persentase_batal
+    -> FROM perjalanan
+    -> WHERE DATE(waktu_pesan) = CURDATE();
+Query OK, 0 rows affected (0.003 sec)
+
+MariaDB [db_ride_hailing]>
+MariaDB [db_ride_hailing]> -- 1b. Perjalanan aktif (Diperbaiki menggunakan LEFT JOIN untuk driver)
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_operasional_aktif AS
+    -> SELECT
+    ->     pj.perjalanan_id,
+    ->     pn.nama AS nama_penumpang, pn.no_hp AS hp_penumpang,
+    ->     COALESCE(d.nama, 'Belum dapat driver') AS nama_driver,
+    ->     d.no_hp AS hp_driver,
+    ->     pj.lokasi_awal, pj.lokasi_tujuan, pj.tarif, pj.status, pj.waktu_pesan
+    -> FROM perjalanan pj
+    -> JOIN penumpang pn ON pn.penumpang_id = pj.penumpang_id
+    -> LEFT JOIN driver d ON d.driver_id = pj.driver_id
+    -> WHERE pj.status IN ('pending', 'berjalan')
+    -> ORDER BY pj.waktu_pesan ASC;
+Query OK, 0 rows affected (0.005 sec)
+
+MariaDB [db_ride_hailing]>
+MariaDB [db_ride_hailing]> -- 1c. Pembayaran tertunda (Sudah aman & tepat)
+MariaDB [db_ride_hailing]> CREATE OR REPLACE VIEW v_dashboard_operasional_pembayaran_tertunda AS
+    -> SELECT pb.pembayaran_id, pb.perjalanan_id, pn.nama AS nama_penumpang,
+    ->        pj.status AS status_perjalanan, pb.metode, pb.total_bayar, pb.status_bayar
+    -> FROM pembayaran pb
+    -> JOIN perjalanan pj ON pj.perjalanan_id = pb.perjalanan_id
+    -> JOIN penumpang pn ON pn.penumpang_id = pj.penumpang_id
+    -> WHERE pb.status_bayar = 'belum_bayar'
+    -> ORDER BY pj.waktu_pesan ASC;
+Query OK, 0 rows affected (0.004 sec)
+
+MariaDB [db_ride_hailing]> ipconfig /all >
